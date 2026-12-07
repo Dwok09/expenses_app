@@ -16,7 +16,7 @@ class Expense
   end
 
   def to_s
-    ("Amount: #{format("$%.2f", @amount}) Category: #{@category} Description: #{@description} Date: #{@date}")
+    ("Amount: #{format("$%.2f", @amount)} Category: #{@category} Description: #{@description} Date: #{@date}")
   end
 
   def self.parse_decimal(number)

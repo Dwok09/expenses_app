@@ -27,10 +27,7 @@ class Ledger
   end
   
   def summary()
-    total = BigDecimal("0")
-    @expenses.each do |e|
-      total += e.amount
-    end
+    total = @expenses.sum(BigDecimal("0"), &:amount)
 
     cat_totals = get_category_totals(@expenses)
     cat_totals.each do |cat, cat_total|
@@ -40,5 +37,6 @@ class Ledger
     cat_totals.each do |k, v|
       return_string += "#{format("Category Name: %-15s Total: %10s", k, v)}\n"
     end
+    return return_string
   end
 end
