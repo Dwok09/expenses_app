@@ -5,7 +5,7 @@ require_relative "lib/expense_store"
 def main()
   # Store is the storage for our data (currently using json files).
   # Current expenses is a list.
-  store = ExpenseStore.new("data/expenses.json")
+  store = ExpenseStore.new("#{__dir__}/data/expenses.json")
   current_expenses = Ledger.new(store.load)
   loop do
     puts "1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit"

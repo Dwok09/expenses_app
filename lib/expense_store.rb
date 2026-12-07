@@ -1,4 +1,5 @@
 require "json"
+require "fileutils"
 require_relative "expense"
 
 class ExpenseStore
@@ -8,7 +9,7 @@ class ExpenseStore
 
   def load()
     if File.file?(@path)
-      raw_data = JSON.load_file(@path)
+      raw_data = JSON.load_file(@path, symbolize_names: true)
       expense_list = [] 
       raw_data.each do |ex|
         expense_list.push(Expense.from_h(ex))
@@ -25,6 +26,7 @@ class ExpenseStore
     list.each_with_index do |expense, index|
       data_to_write[index] = expense.to_h
     end
+    FileUtils.mkdir_p(File.dirname(@path))
     File.write(@path, JSON.pretty_generate(data_to_write))
   end
 end

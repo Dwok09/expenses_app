@@ -9,7 +9,7 @@ class Expense
     @category = category
     @description = description
     if date.nil?
-      @date = Date.today.strftime("%Y-%m-%d")
+      @date = Date.today
     else
       @date = date
     end
@@ -20,7 +20,7 @@ class Expense
   end
 
   def to_h
-    {amount: @amount.to_s("F"), category: @category, description: @description, date: @date}
+    {amount: @amount.to_s("F"), category: @category, description: @description, date: @date.strftime("%Y-%m-%d")}
   end
 
   def self.from_h(h)
