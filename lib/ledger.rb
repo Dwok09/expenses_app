@@ -4,7 +4,7 @@ require "bigdecimal"
 class Ledger
   attr_reader :expenses
   
-  def initialize(expenses=[])
+  def initialize(expenses)
     @expenses = expenses
   end
   
@@ -13,11 +13,9 @@ class Ledger
   end
     
   def total_by_category()
-    cats = {}
-    @expenses.each do |e|
-      cats[e.category] = cats.fetch(e.category, 0) + e.amount
+    @expenses.group_by(&:category).transform_values do |expenses|
+      expenses.sum(&:amount)
     end
-    cats
   end
   
   def total()
