@@ -7,14 +7,26 @@ class Expense
     @amount = amount
     @category = category
     @description = description
-    if date == nil
+    if date.nil?
       @date = Date.today
     else
-      date = date
+      @date = date
     end
   end
 
   def to_s
-    return ("Amount: #{@amount.to_s("F")} Category: #{@category} Description: #{@description} Date: #{@date}")
+    ("Amount: #{@amount.to_s("F")} Category: #{@category} Description: #{@description} Date: #{@date}")
+  end
+
+  def self.parse_decimal(number)
+    begin
+      number = BigDecimal(number)
+      return true, number if number > 0 && number.finite?
+      puts "Please enter a number greater than 0 and finite."
+      return false, nil
+    rescue ArgumentError => e
+      puts "Please enter a valid number."
+      return false, nil
+    end
   end
 end
