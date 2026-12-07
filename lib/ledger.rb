@@ -12,8 +12,9 @@ class Ledger
   end
   
   def list()
+    return_string = ""
     @expenses.each do |e|
-      puts e.to_s()
+      return_string += e.to_s() + "\n"
     end
   end
   
@@ -35,9 +36,9 @@ class Ledger
     cat_totals.each do |cat, cat_total|
       cat_totals[cat] = format("$%.2f", cat_total)
     end
-    puts "Total = $#{format("%.2f", total)} \nCategory Totals"
+    return_string = "Total = $#{format("%.2f", total)} \nCategory Totals\n"
     cat_totals.each do |k, v|
-      puts "#{format("Category Name: %-15s $Total: %10s", k, v)}"
+      return_string += "#{format("Category Name: %-15s Total: %10s", k, v)}\n"
     end
   end
 end

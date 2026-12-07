@@ -1,4 +1,5 @@
 require "date"
+require "bigdecimal"
 
 class Expense
   attr_accessor :amount, :category, :description, :date
@@ -15,18 +16,17 @@ class Expense
   end
 
   def to_s
-    ("Amount: #{@amount.to_s("F")} Category: #{@category} Description: #{@description} Date: #{@date}")
+    ("Amount: #{format("$%.2f", @amount}) Category: #{@category} Description: #{@description} Date: #{@date}")
   end
 
   def self.parse_decimal(number)
     begin
-      number = BigDecimal(number)
-      return true, number if number > 0 && number.finite?
-      puts "Please enter a number greater than 0 and finite."
-      return false, nil
+      number = BigDecimal(number).round(2, :half_up)
+      return number if number > 0 && number.finite?
     rescue ArgumentError => e
       puts "Please enter a valid number."
-      return false, nil
+      return nil
     end
+    return nil
   end
 end

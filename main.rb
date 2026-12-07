@@ -2,7 +2,6 @@ require_relative "lib/ledger"
 require_relative "lib/expense"
 
 def main()
-  option = ""
   current_expenses = Ledger.new
   loop do
     puts "1. Add expense\n2. List expenses\n3. Summary\n4. Quit\n"
@@ -12,8 +11,8 @@ def main()
       loop do
         puts("Enter the amount: ")
         amount = gets.chomp
-        pf, amount = Expense.parse_decimal(amount)
-        if pf == true
+        amount = Expense.parse_decimal(amount)
+        if amount != nil
           puts "Enter the description: "
           desc = gets.chomp
           puts "Enter the category: "
@@ -21,11 +20,13 @@ def main()
           expense = Expense.new(amount, cat, desc)
           current_expenses.add(expense)
           break
+        else
+          puts "Please enter a valid number."
         end
       end
       
-    when "2" then current_expenses.list
-    when "3" then current_expenses.summary
+    when "2" then puts(current_expenses.list)
+    when "3" then puts(current_expenses.summary)
     when "4"
       puts "Exiting application."
       break
