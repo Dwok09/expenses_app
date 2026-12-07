@@ -25,7 +25,7 @@ def main()
       end
       
     when "2" then puts(current_expenses.expenses)
-    when "3" then puts(current_expenses.total)
+    when "3" then puts(format("$%.2f", current_expenses.total))
     when "4" then puts(current_expenses.total_by_category)
     when "5"
       puts "Exiting application."

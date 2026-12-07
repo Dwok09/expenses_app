@@ -2,7 +2,7 @@ require_relative "expense"
 require "bigdecimal"
 
 class Ledger
-  attr_accessor :expenses
+  attr_reader :expenses
   
   def initialize(expenses=[])
     @expenses = expenses

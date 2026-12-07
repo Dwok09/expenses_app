@@ -24,7 +24,6 @@ class Expense
       number = BigDecimal(number).round(2, :half_up)
       return number if number > 0 && number.finite?
     rescue ArgumentError => e
-      puts "Please enter a valid number."
       return nil
     end
     return nil
