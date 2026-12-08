@@ -20,7 +20,6 @@ class ExpenseStore
     end
   end
 
-# [{amount: 4, disc: "hi}, {amount: 6, desc: "hello}]
   def save(list)
     data_to_write = []
     list.each_with_index do |expense, index|
