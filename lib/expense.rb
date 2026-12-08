@@ -5,14 +5,15 @@ require_relative "errors"
 class Expense
   attr_reader :amount, :category, :description, :date
   
-  def initialize(amount, category, description, date=nil)
-    raise InvalidExpenseError, "Not a valid amount" unless (amount.finite? && amount.positive?)
+  def initialize(amount, category, description, date=Date.today)
+    raise InvalidExpenseError, "Not a valid amount" unless (!amount.nil? && amount.finite? && amount.positive?)
     @amount = amount
     raise InvalidExpenseError, "Category cannot be empty" if blank?(category)
     @category = category
     raise InvalidExpenseError, "Description cannot be empty" if blank?(description)
     @description = description
-    date.nil? ? @date = Date.today : @date = date
+    raise InvalidExpenseError, "Not a valid date" unless date.is_a?(Date)
+    @date = date
   end
 
   def to_s
@@ -30,15 +31,14 @@ class Expense
   def self.parse_decimal(number)
     begin
       return BigDecimal(number).round(2, :half_up)
-    rescue => e
-      raise InvalidExpense.new("Number entered is invalid", e)
+    rescue ArgumentError => e
+      return nil
     end
-    return nil
   end
 
   private
   
   def blank?(str)
-    str.strip.nil? || str.strip.empty?
+    str.nil? || str.strip.empty?
   end
 end

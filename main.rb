@@ -11,10 +11,10 @@ def main()
     case option
     when "1"
       loop do
-        puts("Enter the amount: ")
-        amount = gets.chomp
-        amount = Expense.parse_decimal(amount)
-        if amount
+        begin
+          puts("Enter the amount: ")
+          amount = gets.chomp
+          amount = Expense.parse_decimal(amount)
           puts "Enter the description: "
           desc = gets.chomp
           puts "Enter the category: "
@@ -22,11 +22,10 @@ def main()
           ledger.add(Expense.new(amount, cat, desc))
           store.save(ledger.expenses)
           break
-        else
-          puts "Please enter a valid number."
+        rescue InvalidExpenseError => e
+          puts e.message
         end
-      end
-      
+      end    
     when "2" then puts(ledger.expenses)
     when "3" then puts(format("$%.2f", ledger.total))
     when "4"
