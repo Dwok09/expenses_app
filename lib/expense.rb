@@ -24,7 +24,7 @@ class Expense
   end
 
   def self.from_h(h)
-    Expense.new(BigDecimal(h[:amount]), h[:category], h[:description], Date.parse(h[:date]))
+    Expense.new(BigDecimal(h[:amount]), h[:category], h[:description], Date.iso8601(h[:date]))
   end
   
   def self.parse_decimal(number)

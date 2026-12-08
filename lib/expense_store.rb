@@ -10,22 +10,14 @@ class ExpenseStore
   def load()
     if File.file?(@path)
       raw_data = JSON.load_file(@path, symbolize_names: true)
-      expense_list = [] 
-      raw_data.each do |ex|
-        expense_list.push(Expense.from_h(ex))
-      end
-      return expense_list
+      expense_list = raw_data.map { |ex| Expense.from_h(ex) }
     else
       []
     end
   end
 
   def save(list)
-    data_to_write = []
-    list.each_with_index do |expense, index|
-      data_to_write[index] = expense.to_h
-    end
     FileUtils.mkdir_p(File.dirname(@path))
-    File.write(@path, JSON.pretty_generate(data_to_write))
+    File.write(@path, JSON.pretty_generate(list.map { |expense| expense.to_h }))
   end
 end
