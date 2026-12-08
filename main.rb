@@ -15,6 +15,9 @@ def main()
           puts("Enter the amount: ")
           amount = gets.chomp
           amount = Expense.parse_decimal(amount)
+          unless amount && amount.positive?
+            next
+          end
           puts "Enter the description: "
           desc = gets.chomp
           puts "Enter the category: "
