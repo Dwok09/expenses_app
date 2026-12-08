@@ -5,10 +5,20 @@ class Expense
   attr_reader :amount, :category, :description, :date
   
   def initialize(amount, category, description, date=nil)
-    @amount = amount
+    begin
+      if BigDecimal(amount).finite? && BigDecimal(amount) > 0
+        @amount = amount
+      end
+    rescue => e
+      raise InvalidExpense.new("Number entered is invalid.", e)
+    end
+    if check_empty(category)
+      raise InvalidExpense.new("Category cannot be blank", "Category is either blank or nil")
     @category = category
+    if check_empty(description)
+      raise InvalidExpense.new("Description cannot be blank", "Description is either blank or nil")
     @description = description
-    if date.nil?
+    if check_empty(date)
       @date = Date.today
     else
       @date = date
@@ -29,10 +39,13 @@ class Expense
   
   def self.parse_decimal(number)
     begin
-      number = BigDecimal(number).round(2, :half_up)
-      return number if number > 0 && number.finite?
-    rescue ArgumentError
+      return BigDecimal(number).round(2, :half_up)
+    rescue => e
+      raise InvalidExpense.new("Number entered is invalid", e)
     end
     return nil
   end
+
+  def self.check_empty(str)
+    (str.nil? || str.empty?) ? True : False
 end

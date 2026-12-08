@@ -10,14 +10,14 @@ class ExpenseStore
   def load()
     if File.file?(@path)
       raw_data = JSON.load_file(@path, symbolize_names: true)
-      expense_list = raw_data.map { |ex| Expense.from_h(ex) }
+      raw_data.map { |ex| Expense.from_h(ex) }
     else
       []
     end
   end
 
-  def save(list)
+  def save(expenses)
     FileUtils.mkdir_p(File.dirname(@path))
-    File.write(@path, JSON.pretty_generate(list.map { |expense| expense.to_h }))
+    File.write(@path, JSON.pretty_generate(expenses.map { |expense| expense.to_h }))
   end
 end
