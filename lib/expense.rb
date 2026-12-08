@@ -1,16 +1,18 @@
 require "date"
 require "bigdecimal"
+require_relative "errors"
 
 class Expense
   attr_reader :amount, :category, :description, :date
   
   def initialize(amount, category, description, date=nil)
-    (BigDecimal(amount).finite? && BigDecimal(amount) > 0) ? @amount = amount : raise InvalidExpenseError
-    raise InvalidExpenseError, "Category cannot be empty" if check_empty(category)
+    raise InvalidExpenseError, "Not a valid amount" unless (amount.finite? && amount.positive?)
+    @amount = amount
+    raise InvalidExpenseError, "Category cannot be empty" if blank?(category)
     @category = category
-    raise InvalidExpenseError, "Description cannot be empty" if check_empty(description)
+    raise InvalidExpenseError, "Description cannot be empty" if blank?(description)
     @description = description
-    check_empty(date) ? @date = Date.today : @date = date
+    date.nil? ? @date = Date.today : @date = date
   end
 
   def to_s

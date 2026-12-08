@@ -1,8 +1,8 @@
 class ExpenseError < StandardError
 end
 
-class InvalidExpenseError < ExpenseException
+class InvalidExpenseError < ExpenseError
 end
 
-class StorageError < ExpenseException
+class StorageError < ExpenseError
 end
