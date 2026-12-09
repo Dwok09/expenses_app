@@ -31,7 +31,7 @@ def main()
           begin
             store.save(ledger.expenses)
           rescue StorageError => e
-            puts "Expenses not save. " + e.message
+            puts e.message
           end
           break
         rescue InvalidExpenseError => e
