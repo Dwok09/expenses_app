@@ -1,7 +1,6 @@
-require_relative "expense"
 require "bigdecimal"
 
-module  ExpenseTracker
+module ExpenseTracker
   class Ledger
     attr_reader :expenses
     
