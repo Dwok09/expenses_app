@@ -2,7 +2,7 @@ module ExpenseTracker
   class Cli
     def initialize(path)
       begin
-        @store = ExpenseStore.new("#{__dir__}/#{path}")
+        @store = ExpenseStore.new(path)
         @ledger = Ledger.new(@store.load)
       rescue StorageError => e
         abort(e.message)
@@ -17,7 +17,7 @@ module ExpenseTracker
         when "1" then add()
         when "2" then list()
         when "3" then total()
-        when "4" then toatl_by_cat()
+        when "4" then total_by_cat()
         when "5"
           puts "Exiting application."
           break
