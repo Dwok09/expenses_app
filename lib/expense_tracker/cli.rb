@@ -1,0 +1,2 @@
+module ExpenseTracker
+end
