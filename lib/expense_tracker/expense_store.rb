@@ -1,7 +1,5 @@
 require "json"
 require "fileutils"
-require_relative "expense"
-require_relative "errors"
 
 module ExpenseTracker
   class ExpenseStore

@@ -1,10 +1,10 @@
 module ExpenseTracker
-  class ExpenseTracker::Error < StandardError
+  class Error < StandardError
   end
   
-  class ExpenseTracker::InvalidExpenseError < ExpenseTracker::Error
+  class InvalidExpenseError < Error
   end
   
-  class ExpenseTracker::StorageError < ExpenseTracker::Error
+  class StorageError < Error
   end
 end

@@ -1,6 +1,5 @@
 require "date"
 require "bigdecimal"
-require_relative "errors"
 
 module ExpenseTracker
   class Expense
@@ -18,7 +17,7 @@ module ExpenseTracker
     end
   
     def to_s
-      ("Amount: #{format("$%.2f", @amount)} Category: #{@category} Description: #{@description} Date: #{@date}")
+      ("Amount: #{Money.format(@amount)} Category: #{@category} Description: #{@description} Date: #{@date}")
     end
   
     def to_h
@@ -27,14 +26,6 @@ module ExpenseTracker
   
     def self.from_h(h)
       Expense.new(BigDecimal(h[:amount]), h[:category], h[:description], Date.iso8601(h[:date]))
-    end
-    
-    def self.parse_decimal(number)
-      begin
-        return BigDecimal(number).round(2, :half_up)
-      rescue ArgumentError => e
-        return nil
-      end
     end
   
     private
