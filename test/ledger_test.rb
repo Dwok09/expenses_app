@@ -2,7 +2,8 @@ require_relative "test_helper"
 
 class LedgerTest < Minitest::Test
   def test_empty_ledger
-    assert_equal(0, ExpenseTracker::Ledger.new([]).total)
+    assert_equal(BigDecimal("0"), ExpenseTracker::Ledger.new([]).total)
+    assert_instance_of(BigDecimal, ExpenseTracker::Ledger.new([]).total)
   end
 
   def test_total_with_expenses
@@ -10,7 +11,7 @@ class LedgerTest < Minitest::Test
     e_two = ExpenseTracker::Expense.new(BigDecimal("20"), "food", "dinner")
     e_three = ExpenseTracker::Expense.new(BigDecimal("10"), "shopping", "toy")
 
-    assert_equal(35.5, ExpenseTracker::Ledger.new([e_one, e_two, e_three]).total)
+    assert_equal(BigDecimal(35.5), ExpenseTracker::Ledger.new([e_one, e_two, e_three]).total)
   end
 
   def test_total_by_category

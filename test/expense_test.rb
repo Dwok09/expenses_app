@@ -39,6 +39,10 @@ class ExpenseTest < Minitest::Test
     assert_raises(ExpenseTracker::InvalidExpenseError) { build_expense(category: nil)}
   end
 
+  def test_whitespace_category
+    assert_raises(ExpenseTracker::InvalidExpenseError) { build_expense(category: "   ")}
+  end
+
   def test_blank_description
     assert_raises(ExpenseTracker::InvalidExpenseError) { build_expense(description: "")}
   end
