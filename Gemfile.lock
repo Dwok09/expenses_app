@@ -7,6 +7,7 @@ GEM
       drb (~> 2.0)
       prism (>= 1.5, < 3)
     prism (2.2.0-x64-mingw-ucrt)
+    rake (13.2.1)
 
 PLATFORMS
   x64-mingw-ucrt
@@ -14,6 +15,7 @@ PLATFORMS
 DEPENDENCIES
   bigdecimal
   minitest
+  rake
 
 BUNDLED WITH
    2.6.9
