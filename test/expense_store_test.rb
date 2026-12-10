@@ -16,7 +16,7 @@ class ExpesneStoreTest < Minitest::Test
   end
 
   def test_load_file_doesnt_exist
-    assert_equal([], ExpenseTracker::ExpenseStore.new(@temp_dir).load)
+    assert_equal([], ExpenseTracker::ExpenseStore.new("#{@temp_dir}/test_expenses.json").load)
   end
 
   def test_save_then_load
@@ -42,7 +42,8 @@ class ExpesneStoreTest < Minitest::Test
   end
 
   def test_bad_value
-    File.write("#{@temp_dir}/test_expenses.json", "[{'amount':'abc','category':'1','description':'1','date':'2026-12-07'},{'amount':'5.0','category':'5','description':'5','date':'2026-12-07'}]")
+    records = [{ amount: "abc", category: "food", description: "lunch", date: "2026-12-07"}]
+    File.write("#{@temp_dir}/test_expenses.json", JSON.generate(records))
     assert_raises(ExpenseTracker::StorageError) { ExpenseTracker::ExpenseStore.new("#{@temp_dir}/test_expenses.json").load}
   end
 end
