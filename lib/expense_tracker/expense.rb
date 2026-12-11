@@ -28,8 +28,8 @@ module ExpenseTracker
       { amount: @amount.to_s("F"), category: @category, description: @description, date: @date.strftime("%Y-%m-%d") }
     end
 
-    def self.from_h(h)
-      Expense.new(BigDecimal(h[:amount]), h[:category], h[:description], Date.iso8601(h[:date]))
+    def self.from_h(hsh)
+      Expense.new(BigDecimal(hsh[:amount]), hsh[:category], hsh[:description], Date.iso8601(hsh[:date]))
     end
 
     private

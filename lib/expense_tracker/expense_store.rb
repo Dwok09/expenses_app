@@ -22,7 +22,7 @@ module ExpenseTracker
 
     def save(expenses)
       FileUtils.mkdir_p(File.dirname(@path))
-      File.write(@path, JSON.pretty_generate(expenses.map { |expense| expense.to_h }))
+      File.write(@path, JSON.pretty_generate(expenses.map(&:to_h)))
     rescue SystemCallError => e
       raise StorageError, "Expenses not saved: #{e.message}"
     end

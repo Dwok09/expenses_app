@@ -5,7 +5,8 @@ require_relative "test_helper"
 class ExpesneStoreTest < Minitest::Test
   def build_expense_list
     [ExpenseTracker::Expense.new(BigDecimal("15"), "food", "lunch", Date.iso8601("2026-12-07")),
-     ExpenseTracker::Expense.new(BigDecimal("25.6"), "food", "dinner"), ExpenseTracker::Expense.new(BigDecimal("11"), "shopping", "toy")]
+     ExpenseTracker::Expense.new(BigDecimal("25.6"), "food", "dinner"),
+     ExpenseTracker::Expense.new(BigDecimal("11"), "shopping", "toy")]
   end
 
   def setup
