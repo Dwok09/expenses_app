@@ -36,6 +36,7 @@ GEM
       prism (>= 1.7)
       racc
     ruby-progressbar (1.13.0)
+    stringio (3.2.0)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
@@ -48,6 +49,7 @@ DEPENDENCIES
   minitest
   rake
   rubocop
+  stringio
 
 BUNDLED WITH
    2.6.9

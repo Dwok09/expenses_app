@@ -10,7 +10,12 @@ module ExpenseTracker
     def run
       loop do
         @output.puts "1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit"
-        choice = menu_selection(@input.gets.chomp)
+        choice = @input.gets
+        if choice.nil?
+          break
+        else
+          choice = menu_selection(choice.chomp)
+        end
         break if choice == :quit
       end
     end
