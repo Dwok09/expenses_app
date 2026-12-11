@@ -5,7 +5,7 @@ module ExpenseTracker
     def initialize(path, input: $stdin, output: $stdin)
       @store = ExpenseStore.new(path)
       @ledger = Ledger.new(@store.load)
-    raise StorageError
+      raise StorageError
     end
 
     def run
@@ -23,7 +23,7 @@ module ExpenseTracker
       when "3" then total()
       when "4" then total_by_cat()
       when "5" then @output.puts "Exiting Application."
-                    return :quit
+                    :quit
       else
         @output.puts "Please make a valid selection."
       end
