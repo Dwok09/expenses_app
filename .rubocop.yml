@@ -1,12 +1,15 @@
 Style/StringLiterals:
   EnforcedStyle: double_quotes
 
+# Small project with 1 dev. Disabling this.
 Style/Documentation:
   Enabled: false
 
+# Same rational as Style/Documentation
 Style/FrozenStringLiteralComment:
   Enabled: false
 
+# Excluding test files
 Metrics/AbcSize:
   Exclude:
     - 'test/**/*'

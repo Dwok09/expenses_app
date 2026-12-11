@@ -61,7 +61,7 @@ module ExpenseTracker
         puts("Enter the amount: ")
         amount = gets.chomp
         amount = Money.parse(amount)
-        valid_amount?(amount) ? (return amount) : next
+        return amount if valid_amount?(amount)
       end
     end
 
