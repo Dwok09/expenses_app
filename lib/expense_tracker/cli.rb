@@ -1,11 +1,10 @@
-import "stringio"
-
 module ExpenseTracker
   class Cli
-    def initialize(path, input: $stdin, output: $stdin)
+    def initialize(path, input: $stdin, output: $stdout)
       @store = ExpenseStore.new(path)
       @ledger = Ledger.new(@store.load)
-      raise StorageError
+      @input = input
+      @output = output
     end
 
     def run

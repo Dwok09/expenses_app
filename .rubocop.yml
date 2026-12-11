@@ -5,7 +5,7 @@ Style/StringLiterals:
 Style/Documentation:
   Enabled: false
 
-# Same rational as Style/Documentation
+# Same rationale as Style/Documentation
 Style/FrozenStringLiteralComment:
   Enabled: false
 
