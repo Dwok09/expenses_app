@@ -1,8 +1,8 @@
 require_relative "lib/expense_tracker"
 
-def main()
+def main
   cli = ExpenseTracker::Cli.new("#{__dir__}/data/expenses.json")
   cli.run
 end
 
-main()
+main

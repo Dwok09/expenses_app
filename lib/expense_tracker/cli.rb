@@ -1,15 +1,13 @@
 module ExpenseTracker
   class Cli
     def initialize(path)
-      begin
-        @store = ExpenseStore.new(path)
-        @ledger = Ledger.new(@store.load)
-      rescue StorageError => e
-        abort(e.message)
-      end
+      @store = ExpenseStore.new(path)
+      @ledger = Ledger.new(@store.load)
+    rescue StorageError => e
+      abort(e.message)
     end
 
-    def run()
+    def run
       loop do
         puts "1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit"
         option = gets.chomp
@@ -29,44 +27,42 @@ module ExpenseTracker
 
     private
 
-    def add()
+    def add
       loop do
+        puts("Enter the amount: ")
+        amount = gets.chomp
+        amount = Money.parse(amount)
+        unless amount && amount.positive?
+          puts "Number must be valid and positive"
+          next
+        end
+        puts "Enter the description: "
+        desc = gets.chomp
+        puts "Enter the category: "
+        cat = gets.chomp.downcase
+        @ledger.add(Expense.new(amount, cat, desc))
         begin
-          puts("Enter the amount: ")
-          amount = gets.chomp
-          amount = Money.parse(amount)
-          unless amount && amount.positive?
-            puts "Number must be valid and positive"
-            next
-          end
-          puts "Enter the description: "
-          desc = gets.chomp
-          puts "Enter the category: "
-          cat = gets.chomp.downcase
-          @ledger.add(Expense.new(amount, cat, desc))
-          begin
-            @store.save(@ledger.expenses)
-          rescue StorageError => e
-            puts e.message
-          end
-          break
-        rescue InvalidExpenseError => e
+          @store.save(@ledger.expenses)
+        rescue StorageError => e
           puts e.message
         end
+        break
+      rescue InvalidExpenseError => e
+        puts e.message
       end
     end
 
-    def list()
+    def list
       puts(@ledger.expenses)
     end
 
-    def total()
+    def total
       puts(Money.format(@ledger.total))
     end
 
-    def total_by_cat()
+    def total_by_cat
       @ledger.total_by_category.each do |k, v|
-        puts "Category: #{format("%-10s", k)} Total: #{Money.format(v)}\n"
+        puts "Category: #{format('%-10s', k)} Total: #{Money.format(v)}\n"
       end
     end
   end

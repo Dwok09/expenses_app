@@ -6,8 +6,8 @@ module ExpenseTracker
     def initialize(path)
       @path = path
     end
-  
-    def load()
+
+    def load
       if File.file?(@path)
         begin
           raw_data = JSON.load_file(@path, symbolize_names: true)
@@ -19,14 +19,12 @@ module ExpenseTracker
         []
       end
     end
-  
+
     def save(expenses)
-      begin
-        FileUtils.mkdir_p(File.dirname(@path))
-        File.write(@path, JSON.pretty_generate(expenses.map { |expense| expense.to_h }))
-      rescue SystemCallError => e
-        raise StorageError, "Expenses not saved: #{e.message}"
-      end
+      FileUtils.mkdir_p(File.dirname(@path))
+      File.write(@path, JSON.pretty_generate(expenses.map { |expense| expense.to_h }))
+    rescue SystemCallError => e
+      raise StorageError, "Expenses not saved: #{e.message}"
     end
   end
 end

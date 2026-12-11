@@ -19,6 +19,7 @@ class LedgerTest < Minitest::Test
     e_two = ExpenseTracker::Expense.new(BigDecimal("20"), "food", "dinner")
     e_three = ExpenseTracker::Expense.new(BigDecimal("10"), "shopping", "toy")
 
-    assert_equal({"food" => BigDecimal("25.5"), "shopping" => BigDecimal("10")}, ExpenseTracker::Ledger.new([e_one, e_two, e_three]).total_by_category)
+    assert_equal({ "food" => BigDecimal("25.5"), "shopping" => BigDecimal("10") },
+                 ExpenseTracker::Ledger.new([e_one, e_two, e_three]).total_by_category)
   end
 end
