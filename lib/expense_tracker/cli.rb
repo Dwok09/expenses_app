@@ -1,16 +1,18 @@
+import "stringio"
+
 module ExpenseTracker
   class Cli
-    def initialize(path)
+    def initialize(path, input: $stdin, output: $stdin)
       @store = ExpenseStore.new(path)
       @ledger = Ledger.new(@store.load)
-    rescue StorageError => e
-      abort(e.message)
+    raise StorageError
     end
 
     def run
       loop do
-        puts "1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit"
-        menu_selection(gets.chomp)
+        @output.puts "1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit"
+        choice = menu_selection(@input.gets.chomp)
+        break if choice == :quit
       end
     end
 
@@ -20,10 +22,10 @@ module ExpenseTracker
       when "2" then list()
       when "3" then total()
       when "4" then total_by_cat()
-      when "5" then puts "Exiting Application."
-                    exit
+      when "5" then @output.puts "Exiting Application."
+                    return :quit
       else
-        puts "Please make a valid selection."
+        @output.puts "Please make a valid selection."
       end
     end
 
@@ -36,30 +38,30 @@ module ExpenseTracker
       begin
         @store.save(@ledger.expenses)
       rescue StorageError => e
-        puts e.message
+        @output.puts e.message
       end
     rescue InvalidExpenseError => e
-      puts e.message
+      @output.puts e.message
     end
 
     def list
-      puts(@ledger.expenses)
+      @output.puts(@ledger.expenses)
     end
 
     def total
-      puts(Money.format(@ledger.total))
+      @output.puts(Money.format(@ledger.total))
     end
 
     def total_by_cat
       @ledger.total_by_category.each do |k, v|
-        puts "Category: #{format('%-10s', k)} Total: #{Money.format(v)}\n"
+        @output.puts "Category: #{format('%-10s', k)} Total: #{Money.format(v)}\n"
       end
     end
 
     def amount_to_add
       loop do
-        puts("Enter the amount: ")
-        amount = gets.chomp
+        @output.puts("Enter the amount: ")
+        amount = @input.gets.chomp
         amount = Money.parse(amount)
         return amount if valid_amount?(amount)
       end
@@ -67,17 +69,17 @@ module ExpenseTracker
 
     def valid_amount?(amount)
       unless amount&.positive?
-        puts "Number must be valid and positive"
+        @output.puts "Number must be valid and positive"
         return false
       end
       true
     end
 
     def cat_and_desc
-      puts "Enter the description: "
-      desc = gets.chomp
-      puts "Enter the category: "
-      cat = gets.chomp.downcase
+      @output.puts "Enter the description: "
+      desc = @input.gets.chomp
+      @output.puts "Enter the category: "
+      cat = @input.gets.chomp.downcase
       [cat, desc]
     end
   end
