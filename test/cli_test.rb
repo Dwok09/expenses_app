@@ -15,7 +15,7 @@ class CliTest < Minitest::Test
   def run_cli(*lines)
     input = StringIO.new("#{lines.join("\n")}\n")
     output = StringIO.new
-    ExpenseTracker::Cli.new(@json_file, input: input, output: output).run
+    ExpenseTracker::Cli.new(@json_file, nil, input: input, output: output).run
     output.string
   end
 

@@ -45,6 +45,7 @@ module ExpenseTracker
         @logger.add(Logger::INFO, "Expense added: " + expense.to_s)
       rescue StorageError => e
         @output.puts e.message
+        @logger.add(Logger::ERROR, "Expense add failed: " + e.message)
       end
     rescue InvalidExpenseError => e
       @output.puts e.message
