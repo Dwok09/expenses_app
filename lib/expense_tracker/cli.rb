@@ -42,7 +42,7 @@ module ExpenseTracker
       @ledger.add(expense)
       begin
         @store.save(@ledger.expenses)
-        @logger.info("Expense added: #{expense.to_s}")
+        @logger.info("Expense added: #{expense}")
       rescue StorageError => e
         @output.puts e.message
         @logger.error("Save Failed: #{e.message}")
