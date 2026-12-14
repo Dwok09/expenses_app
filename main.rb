@@ -1,5 +1,4 @@
 require_relative "lib/expense_tracker"
-require "env"
 
 def main
   expense_file = ENV.fetch('EXPENSES_FILE', "#{__dir__}/data/expenses.json")

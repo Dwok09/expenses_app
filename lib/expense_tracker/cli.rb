@@ -1,6 +1,6 @@
 module ExpenseTracker
   class Cli
-    def initialize(path, logger, input: $stdin, output: $stdout)
+    def initialize(path, logger: Logger.new(nil), input: $stdin, output: $stdout)
       @store = ExpenseStore.new(path)
       @ledger = Ledger.new(@store.load)
       @logger = logger
@@ -42,10 +42,10 @@ module ExpenseTracker
       @ledger.add(expense)
       begin
         @store.save(@ledger.expenses)
-        @logger.add(Logger::INFO, "Expense added: " + expense.to_s)
+        @logger.info("Expense added: #{expense.to_s}")
       rescue StorageError => e
         @output.puts e.message
-        @logger.add(Logger::ERROR, "Expense add failed: " + e.message)
+        @logger.error("Save Failed: #{e.message}")
       end
     rescue InvalidExpenseError => e
       @output.puts e.message
