@@ -1,8 +1,9 @@
 module ExpenseTracker
   class Cli
-    def initialize(path, input: $stdin, output: $stdout)
+    def initialize(path, logger, input: $stdin, output: $stdout)
       @store = ExpenseStore.new(path)
       @ledger = Ledger.new(@store.load)
+      @logger = logger
       @input = input
       @output = output
     end
@@ -37,9 +38,11 @@ module ExpenseTracker
     def add
       amount = amount_to_add()
       props = cat_and_desc()
-      @ledger.add(Expense.new(amount, props[0], props[1]))
+      expense = Expense.new(amount, props[0], props[1])
+      @ledger.add(expense)
       begin
         @store.save(@ledger.expenses)
+        @logger.add(Logger::INFO, "Expense added: " + expense.to_s)
       rescue StorageError => e
         @output.puts e.message
       end
