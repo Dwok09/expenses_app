@@ -30,9 +30,9 @@ class Clitest < Minitest::Test
   end
 
   def test_bad_amount_into_valid
-    output = run_cli("abc", "1", "5", "lunch", "food")
+    output = run_cli("1", "abc", "5", "lunch", "food")
     assert_includes(output,
-                    "1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit\nPlease make a valid selection.\n1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit\nEnter the amount: \nEnter the description: \nEnter the category: \n1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit\n")
+                    "1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit\nEnter the amount: \nNumber must be valid and positive\nEnter the amount: \nEnter the description: \nEnter the category: \n1. Add expense\n2. List expenses\n3. View total\n4. View total by category\n5. Quit\n")
     store = ExpenseTracker::ExpenseStore.new(@json_file)
     test_obj = store.load[0]
     assert_equal([BigDecimal("5"), "food", "lunch", true],
