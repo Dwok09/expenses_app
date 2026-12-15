@@ -15,7 +15,7 @@ db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?,
 db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [1533, "food", "dinner", "2026-10-05"])
 db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [560, "shopping", "toy", "2025-01-10"])
 
-db.execute("SELECT description, SUM(cents) FROM expenses GROUP BY category").each do |row|
+db.execute("SELECT category, SUM(cents) FROM expenses GROUP BY category").each do |row|
   p row
 end
 
