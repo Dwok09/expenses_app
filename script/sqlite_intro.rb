@@ -16,6 +16,7 @@ db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?,
 db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [560, "shopping", "toy", "2025-01-10"])
 
 db.execute("SELECT category, SUM(cents) FROM expenses GROUP BY category").each do |row|
+  row[1] = BigDeciaml(row[1]) / 100
   p row
 end
 
