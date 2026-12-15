@@ -7,6 +7,7 @@ GEM
     json (3.2.0)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
+    logger (1.7.0)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -36,6 +37,7 @@ GEM
       prism (>= 1.7)
       racc
     ruby-progressbar (1.13.0)
+    sqlite3 (2.10.2-x64-mingw-ucrt)
     stringio (3.2.0)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
@@ -46,9 +48,11 @@ PLATFORMS
 
 DEPENDENCIES
   bigdecimal
+  logger
   minitest
   rake
   rubocop
+  sqlite3
   stringio
 
 BUNDLED WITH
