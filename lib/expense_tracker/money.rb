@@ -11,5 +11,9 @@ module ExpenseTracker
     def self.format(amount)
       Kernel.format("$%.2f", amount)
     end
+
+    def self.from_cents(cents)
+      BigDecimal(cents) / 100
+    end
   end
 end

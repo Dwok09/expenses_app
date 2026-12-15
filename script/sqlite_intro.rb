@@ -1,4 +1,5 @@
 require "sqlite3"
+require_relative "../lib/expense_tracker/money"
 
 db = SQLite3::Database.new(":memory:")
 
@@ -16,8 +17,9 @@ db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?,
 db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [560, "shopping", "toy", "2025-01-10"])
 
 db.execute("SELECT category, SUM(cents) FROM expenses GROUP BY category").each do |row|
-  row[1] = BigDeciaml(row[1]) / 100
-  p row
+  unfrozen = row.dup
+  unfrozen[1] = ExpenseTracker::Money.format(ExpenseTracker::Money.from_cents(unfrozen[1]))
+  p unfrozen
 end
 
 db.execute("SELECT * FROM expenses WHERE category = ?", ["food"]).each do |row|
