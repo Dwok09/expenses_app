@@ -1,10 +1,9 @@
 require "sqlite3"
 
-db = SQLite3::Database.new "data/test.db"
+db = SQLite3::Database.new(":memory:")
 
 rows = db.execute <<-SQL
   create table expenses (
-    dollars int,
     cents int,
     category text,
     description text, 
@@ -12,8 +11,10 @@ rows = db.execute <<-SQL
   );
 SQL
 
-db.execute("INSERT INTO expenses (dollars, cents, category, description, date) VALUES (?, ?, ?, ?, ?)", [10, 0, "food", "lunch", "2026-12-12"])
-db.execute("INSERT INTO expenses (dollars, cents, category, description, date) VALUES (?, ?, ?, ?, ?)", [15, 33, "food", "dinner", "2026-10-05"])
-db.execute("INSERT INTO expenses (dollars, cents, category, description, date) VALUES (?, ?, ?, ?, ?)", [5, 6, "shopping", "toy", "2025-01-10"])
+db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [1000, "food", "lunch", "2026-12-12"])
+db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [1533, "food", "dinner", "2026-10-05"])
+db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [560, "shopping", "toy", "2025-01-10"])
 
-puts(db.execute("SELECT * FROM expenses GROUP BY category"))
+db.execute("SELECT * FROM expenses WHERE category = ?", ["food"]).each do |row|
+  p row
+end
