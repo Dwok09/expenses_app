@@ -17,7 +17,7 @@ module ExpenseTracker
     end
 
     def self.to_cents(amount)
-      amount * 100
+      (amount * 100).to_i
     end
   end
 end

@@ -22,9 +22,9 @@ module ExpenseTracker
 
     def save(expenses)
       @db.transaction do
-        @db.execute("DELETE * FROM expenses")
+        @db.execute("DELETE FROM expenses")
         expenses.each do |expense|
-          @db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [Money.to_cents(expense.amount), expense.cateogry, expense.description, expense.date]))
+          @db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [Money.to_cents(expense.amount), expense.category, expense.description, expense.date.iso8601])
         end
       end
     end
