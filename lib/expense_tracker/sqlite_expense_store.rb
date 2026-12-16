@@ -15,11 +15,18 @@ module ExpenseTracker
     end
   
     def load()
-      @db.execute("SELECT * FROM expenses").map { |cents, category, description, date| Expense.new(Money.from_cents(cents), category, description, Date.iso8601(date)) }
+      @db.execute("SELECT cents, category, description, date FROM expenses").map do |cents, category, description, date| 
+        Expense.new(Money.from_cents(cents), category, description, Date.iso8601(date))
+      end
     end
-  
-    def save()
-  
+
+    def save(expenses)
+      @db.transaction do
+        @db.execute("DELETE * FROM expenses")
+        expenses.each do |expense|
+          @db.execute("INSERT INTO expenses (cents, category, description, date) VALUES (?, ?, ?, ?)", [Money.to_cents(expense.amount), expense.cateogry, expense.description, expense.date]))
+        end
+      end
     end
   end
 end

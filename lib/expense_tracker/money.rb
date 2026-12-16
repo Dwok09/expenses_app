@@ -15,5 +15,9 @@ module ExpenseTracker
     def self.from_cents(cents)
       BigDecimal(cents) / 100
     end
+
+    def self.to_cents(amount)
+      amount * 100
+    end
   end
 end
