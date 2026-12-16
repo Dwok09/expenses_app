@@ -1,7 +1,7 @@
 require "sqlite3"
 
 module ExpenseTracker
-  class ExpenseStore
+  class SqliteExpenseStore
     def initialize(path: "../data/expenses.db")
       @db = SQLite3::Database.new(path)
       db.execute <<-SQL
