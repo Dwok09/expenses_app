@@ -1,7 +1,7 @@
 module ExpenseTracker
   class Cli
-    def initialize(path, logger: Logger.new(nil), input: $stdin, output: $stdout)
-      @store = ExpenseStore.new(path)
+    def initialize(store, logger: Logger.new(nil), input: $stdin, output: $stdout)
+      @store = store
       @ledger = Ledger.new(@store.load)
       @logger = logger
       @input = input
