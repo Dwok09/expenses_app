@@ -4,7 +4,7 @@ module ExpenseTracker
   class SqliteExpenseStore
     def initialize(path: "../data/expenses.db")
       @db = SQLite3::Database.new(path)
-      db.execute <<-SQL
+      @db.execute <<-SQL
         CREATE TABLE IF NOT EXISTS expenses (
           cents INTEGER,
           category TEXT,
