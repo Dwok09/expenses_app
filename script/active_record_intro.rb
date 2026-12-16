@@ -23,3 +23,9 @@ end
 
 e1 = Expense.new(cents: 1000, category: "food", description: "lunch", date: "2020-01-01")
 e1.save!
+e2 = Expense.new(cents: 1789, category: "shopping", description: "groceries", date: "2026-02-02")
+e2.save!
+e3 = Expense.new(cents: 850, category: "food", description: "dinner", date: "2020-10-10")
+e3.save!
+Expense.where(category: "food")
+Expense.group(:category).sum(:cents)
