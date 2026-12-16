@@ -1,9 +1,9 @@
 require "sqlite3"
 
-Module ExpenseTracker
+module ExpenseTracker
   class ExpenseStore
     def initialize(path: "../data/expenses.db")
-      db = SQLite3::Database.new(path)
+      @db = SQLite3::Database.new(path)
       db.execute <<-SQL
         CREATE TABLE IF NOT EXISTS expenses (
           cents INTEGER,
@@ -15,7 +15,7 @@ Module ExpenseTracker
     end
   
     def load()
-      db.execute("SELECT * FROM expenses").map { |row| Expense.from_h(row) }
+      @db.execute("SELECT * FROM expenses").map { |cents, category, description, date| Expense.new(Money.from_cents(cents), category, description, Date.iso8601(date)) }
     end
   
     def save()
